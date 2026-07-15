@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — PRD §13.
+  Light-theme only, deliberately: every reference site (§2) and the brand
+  direction itself (whites/creams base) is a single light, editorial-trust
+  palette. No dark mode variant is specified in the brief.
+*/
+:root {
+  /*
+    Base neutrals — Crisp White & Tech Blacks for Pro Max aesthetic
+  */
+  --color-paper: #ffffff;      /* pure white */
+  --color-cream: #fafafa;      /* ultra light gray */
+  --color-cream-deep: #f4f4f5; /* light gray */
+  --color-ink: #111111;        /* soft black */
+  --color-ink-soft: #52525b;   /* slate gray */
+  --color-line: #e4e4e7;       /* sleek zinc line */
+
+  /* Brand red — sampled directly from the client logo crest (public/logo.png) */
+  --color-maple-red: #a01313;       /* shield red */
+  --color-maple-red-deep: #7a0e0e;
+  --color-maple-red-bright: #d01b26; /* leaf red — hover/pop accent */
+  --color-maple-red-darker: #2b0808; /* near-black red for bold section bands */
+
+  /*
+    Deep agricultural green — Reimagined as Near-Black Forest Green
+    for extreme contrast and high-end corporate feel.
+  */
+  --color-fresh-green: #14281D;
+  --color-fresh-green-deep: #0D1A13;   
+  --color-fresh-green-darker: #08100B; /* ultra deep black/green */
+  --color-fresh-green-tint: #edf2f0;   
+  --color-fresh-green-bright: #1f422e; 
+
+  /* Brand orange — sampled from the logo's "FRESH" lettering */
+  --color-gold: #ee7406;
+  --color-gold-bright: #f5921f;
+  --color-gold-tint: #fdebd9;
+
+  /* Earthy brown — grounding band (footer, deep sections) */
+  --color-earth: #18181b;      /* switched to zinc-900 for modern feel */
+  --color-earth-deep: #09090b; /* zinc-950 */
+  --color-earth-tint: #27272a;
+
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+  --radius-input: 0.625rem;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-cream: var(--color-cream);
+  --color-cream-deep: var(--color-cream-deep);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-line: var(--color-line);
+
+  --color-maple-red: var(--color-maple-red);
+  --color-maple-red-deep: var(--color-maple-red-deep);
+  --color-maple-red-bright: var(--color-maple-red-bright);
+  --color-maple-red-darker: var(--color-maple-red-darker);
+
+  --color-fresh-green: var(--color-fresh-green);
+  --color-fresh-green-deep: var(--color-fresh-green-deep);
+  --color-fresh-green-darker: var(--color-fresh-green-darker);
+  --color-fresh-green-tint: var(--color-fresh-green-tint);
+  --color-fresh-green-bright: var(--color-fresh-green-bright);
+
+  --color-gold: var(--color-gold);
+  --color-gold-bright: var(--color-gold-bright);
+  --color-gold-tint: var(--color-gold-tint);
+
+  --color-earth: var(--color-earth);
+  --color-earth-deep: var(--color-earth-deep);
+  --color-earth-tint: var(--color-earth-tint);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+
+  --radius-card: var(--radius-card);
+  --radius-pill: var(--radius-pill);
+  --radius-input: var(--radius-input);
+}
+
+@keyframes pulse-once {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pulse-once {
+  animation: pulse-once 0.6s ease-out 1;
+}
+
+/*
+  Continuous decorative motion — CSS keyframes (robust, GPU-accelerated, run
+  independently of the JS animation frameloop). Reduced-motion handling is the
+  global rule below, which freezes these to a static, intentional resting state.
+*/
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(44px, 34px) scale(1.14); }
+  66% { transform: translate(-24px, 22px) scale(0.94); }
+}
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-38px, 30px) scale(1.16); }
+  70% { transform: translate(24px, -20px) scale(0.96); }
+}
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(34px, -30px) scale(1.12); }
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes hero-rise {
+  0% { opacity: 0; transform: perspective(1400px) rotateX(14deg) translateY(46px) scale(0.94); }
+  100% { opacity: 1; transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1); }
+}
+
+.blob-drift-1 { animation: blob-drift-1 16s ease-in-out infinite; }
+.blob-drift-2 { animation: blob-drift-2 21s ease-in-out infinite; }
+.blob-drift-3 { animation: blob-drift-3 26s ease-in-out infinite; }
+.hero-float { animation: hero-float 7s ease-in-out infinite; }
+.hero-rise { animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-scroll 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/*
+  Homepage hero slider — one-time entrance stagger + active-slide progress bar.
+  CSS-driven (reliable in this Next 16 / Turbopack / React 19 stack where Framer
+  time-tweens don't run — see PLACEHOLDERS.md). The global reduced-motion rule
+  below snaps these to their end state instantly.
+*/
+@keyframes hero-rise-item {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise-item {
+  opacity: 0;
+  animation: hero-rise-item 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes hero-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-progress-fill {
+  transform-origin: left center;
+  animation-name: hero-progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+/*
+  Scroll-reveal + stagger — CSS transitions toggled by an IntersectionObserver
+  (see reveal.tsx). Runs reliably independent of the JS animation frameloop.
+  transform/opacity only (§17.1). The global reduced-motion rule below snaps
+  these to their visible state instantly (§19).
+*/
+.reveal-init {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-init.reveal-scale { transform: scale(0.96); }
+.reveal-init.reveal-left { transform: translateX(-40px); }
+.reveal-init.reveal-right { transform: translateX(40px); }
+.reveal-init.reveal-in { opacity: 1; transform: none; }
+
+.stagger-init > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.stagger-init.reveal-in > * { opacity: 1; transform: none; }
+.stagger-init.reveal-in > *:nth-child(1) { transition-delay: calc(var(--stg, 0.06s) * 0); }
+.stagger-init.reveal-in > *:nth-child(2) { transition-delay: calc(var(--stg, 0.06s) * 1); }
+.stagger-init.reveal-in > *:nth-child(3) { transition-delay: calc(var(--stg, 0.06s) * 2); }
+.stagger-init.reveal-in > *:nth-child(4) { transition-delay: calc(var(--stg, 0.06s) * 3); }
+.stagger-init.reveal-in > *:nth-child(5) { transition-delay: calc(var(--stg, 0.06s) * 4); }
+.stagger-init.reveal-in > *:nth-child(6) { transition-delay: calc(var(--stg, 0.06s) * 5); }
+.stagger-init.reveal-in > *:nth-child(7) { transition-delay: calc(var(--stg, 0.06s) * 6); }
+.stagger-init.reveal-in > *:nth-child(8) { transition-delay: calc(var(--stg, 0.06s) * 7); }
+.stagger-init.reveal-in > *:nth-child(n + 9) { transition-delay: calc(var(--stg, 0.06s) * 8); }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
+}
+
+/* Typography polish: even heading line-breaks, fewer prose orphans. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Keyboard-visible focus baseline (WCAG 2.1 AA). `:where()` keeps specificity 0
+   so component-specific focus rings (e.g. Button, inputs) still take precedence,
+   while plain links and controls that lack one get a consistent indicator. */
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-fresh-green);
+  outline-offset: 2px;
+  border-radius: 0.125rem;
+}
+
+::selection {
+  background: var(--color-fresh-green-tint);
+  color: var(--color-fresh-green-deep);
+}
+
+/* Reserve space for skip-link, visible on focus only */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  transition: top 0.2s ease;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 1rem;
+}
